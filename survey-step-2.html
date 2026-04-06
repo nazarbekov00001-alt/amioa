@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Опитування AMIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-survey-step="2">
+    <div class="page-shell"></div>
+
+    <main class="page">
+      <section class="step-card survey-card">
+       <div class="mobile-header center-title">
+          <br><br>
+        </div>
+
+        <div class="screen-panel">
+          <div class="survey-progress">
+            <span class="survey-progress-active"></span>
+            <span class="survey-progress-active"></span>
+            <span></span>
+          </div>
+
+          <header class="hero-copy step-copy">
+            <h1>Ինչպե՞ս եք գնահատում Amio-ի ծառայությունները։</h1>
+            <p class="subtitle">Ընտրեք այն տարբերակը, որն ավելի մոտ է ձեր կարծիքին։</p>
+          </header>
+
+          <form class="step-form survey-form" data-next="./survey-step-3.html">
+            <label class="survey-option">
+              <input type="radio" name="answer" value="15000-25000 грн." required />
+              <span>Հիանալի</span>
+            </label>
+            <label class="survey-option">
+              <input type="radio" name="answer" value="30000-50000 грн." />
+              <span>Բավարար</span>
+            </label>
+            <label class="survey-option">
+              <input type="radio" name="answer" value="50000+ грн." />
+              <span>Ոչ լավ</span>
+            </label>
+
+            <button class="submit-btn secondary-btn" type="submit">Շարունակել</button>
+            <p class="status" id="statusMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="./survey.js"></script>
+  </body>
+</html>

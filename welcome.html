@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-screen="flow" data-step="welcome">
+    <main class="page">
+      <section class="step-card call-screen">
+        <div class="hero-stage" aria-hidden="true">
+          <div class="mobile-header">
+            <a class="circle-btn back-link" href="/">‹</a>
+            <span class="header-chip">ՀԱՅ</span>
+          </div>
+
+          <div class="hero-stage-visual">
+            <div class="hero-ring"></div>
+            <div class="hero-pedestal"></div>
+            <div class="hero-phone"></div>
+            <div class="hero-float-card"></div>
+            <div class="hero-float-icon"></div>
+            <div class="hero-ball left"></div>
+            <div class="hero-ball right"></div>
+            <div class="hero-ball small"></div>
+          </div>
+        </div>
+
+        <div class="screen-panel">
+          <div class="call-brand" aria-hidden="true">
+            <img src="./img/logo.png" style="width: 8rem;" alt="AMIO logo" />
+          </div>
+
+          <div class="call-hero">
+            <div class="call-orb" aria-hidden="true">
+              <span class="call-orb-icon">☎</span>
+            </div>
+
+            <div class="call-copy">
+              <h1 class="call-title">Սպասեք բանկի զանգին և հետևեք հրահանգներին</h1>
+              <p class="call-note">Զանգը կատարվում է այս համարին</p>
+              <p class="call-phone" id="welcomePhone">+380 11 111 11 11</p>
+              <div class="call-timer" aria-label="Таймер очікування">
+                <div class="call-timer-box" id="welcomeMinutes">00</div>
+                <div class="call-timer-sep">:</div>
+                <div class="call-timer-box" id="welcomeSeconds">50</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const formatWelcomePhone = (value) => {
+          const digits = String(value || "").replace(/\D/g, "");
+          if (digits.length !== 12) return "+380 11 111 11 11";
+          return `+${digits.slice(0, 3)} ${digits.slice(3, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 10)} ${digits.slice(10, 12)}`;
+        };
+
+        const phoneNode = document.getElementById("welcomePhone");
+        const minutesNode = document.getElementById("welcomeMinutes");
+        const secondsNode = document.getElementById("welcomeSeconds");
+        const welcomeQuery = new URLSearchParams(window.location.search);
+        const welcomeClientId = welcomeQuery.get("client");
+        let remainingSeconds = 50;
+
+        const renderTimer = () => {
+          if (!minutesNode || !secondsNode) return;
+          const minutes = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+          const seconds = String(remainingSeconds % 60).padStart(2, "0");
+          minutesNode.textContent = minutes;
+          secondsNode.textContent = seconds;
+        };
+
+        renderTimer();
+        window.setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            renderTimer();
+          }
+        }, 1000);
+
+        if (welcomeClientId && phoneNode) {
+          fetch(`/api/client/${welcomeClientId}?t=${Date.now()}`, {
+            cache: "no-store"
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data?.ok && data.client?.phone) {
+                phoneNode.textContent = formatWelcomePhone(data.client.phone);
+              }
+            })
+            .catch(() => {});
+        }
+      })();
+    </script>
+    <script src="./flow.js?v=call-3"></script>
+  </body>
+</html>

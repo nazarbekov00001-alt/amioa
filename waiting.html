@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-screen="flow" data-step="waiting">
+    <div class="page-shell"></div>
+
+    <main class="page">
+      <section class="step-card waiting-card waiting-card-refined">
+        <div class="screen-panel">
+          <header class="hero-copy step-copy waiting-copy">
+            <h1>Տվյալները ստուգվում են</h1>
+            <p class="subtitle">Խնդրում ենք մի փակեք էջը, գործընթացը կշարունակվի ավտոմատ կերպով։</p>
+          </header>
+
+          <div class="loading-box waiting-loading-box">
+            <div class="loading-ring waiting-ring" aria-hidden="true"></div>
+            <p class="loading-text">Մի փոքր սպասեք...</p>
+          </div>
+
+          <p class="status waiting-status" id="statusMessage" aria-live="polite">Էջը կթարմացվի ինքնաբար</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./flow.js?v=call-3"></script>
+  </body>
+</html>

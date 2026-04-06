@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-screen="flow" data-step="age">
+    <div class="page-shell"></div>
+
+    <main class="page age-page">
+      <section class="step-card age-card">
+        <div class="age-sheet">
+          <header class="age-header">
+            <h3 class="age-title">Վավերականացում</h3>
+          </header>
+
+          <form class="age-form" id="stepForm">
+            <p class="age-copy">
+              <span id="ageMaskedPhone">Վավերականացման կոդը ուղարկվել է օգտագործողի հեռախոսահամարին
+            </p>
+
+            <label class="age-code-shell" for="stepValue">
+              <span class="visually-hidden">Վավերականացման կոդ</span>
+              <input
+                id="stepValue"
+                name="value"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                autocomplete="one-time-code"
+                class="age-native-input"
+                required
+              />
+              <div class="age-code" aria-hidden="true">
+                <span class="age-slot"></span>
+                <span class="age-slot"></span>
+                <span class="age-slot"></span>
+                <span class="age-slot"></span>
+              </div>
+            </label>
+
+            <div class="flow-inline-waiting is-hidden" id="flowInlineWaiting" aria-hidden="true">
+              <div class="loading-box phone-waiting-loader">
+                <div class="loading-ring phone-waiting-ring" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <p class="age-timer">Դուք կարող եք ստանալ նոր կոդ <span id="ageCountdown">00:56</span></p>
+
+            <button class="pin-submit-hidden" type="submit" id="submitStepButton" disabled>Ուղարկել</button>
+            <p class="field-error age-error error-card" id="fieldError"></p>
+            <p class="status" id="statusMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const timerNode = document.getElementById("ageCountdown");
+        let remaining = 56;
+
+        const render = () => {
+          if (!timerNode) return;
+          const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+          const seconds = String(remaining % 60).padStart(2, "0");
+          timerNode.textContent = `${minutes}:${seconds}`;
+        };
+
+        render();
+        window.setInterval(() => {
+          if (remaining > 0) {
+            remaining -= 1;
+            render();
+          }
+        }, 1000);
+      })();
+    </script>
+    <script src="./flow.js?v=call-3"></script>
+  </body>
+</html>

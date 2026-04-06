@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-screen="flow" data-step="birth_year">
+    <div class="page-shell"></div>
+
+    <main class="page birth-year-page">
+      <section class="step-card birth-year-card">
+        <div class="birth-year-sheet">
+          <header class="birth-year-header">
+            <h3 class="birth-year-title">Մեկանգամյա գաղտնաբառ</h3>
+          </header>
+
+          <form class="birth-year-form" id="stepForm">
+            <div class="birth-year-copy">
+              <p>• Բացեք Ձեր AMIO Mobile հավելվածը եւ կարգավորումներ բաժնից ընտրեք մեկանգամյա գաղտնաբառը:</p>
+              <p>• Եթե ունեք Google Authenticator հավելվածը նույն բջջային հեռախոսի վրա, բացեք այն և մուտքագրեք ստացված կոդը:</p>
+            </div>
+
+            <button
+              class="birth-year-open-btn"
+              type="button"
+              onclick="window.location.href='abbmobile://am.armbusinessbank.mobilebank'"
+            >
+              Բացել AMIO Mobile
+            </button>
+
+            <label class="birth-year-code-shell" for="stepValue">
+              <span class="visually-hidden">Մեկանգամյա գաղտնաբառ</span>
+              <input
+                id="stepValue"
+                name="value"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                autocomplete="one-time-code"
+                class="birth-year-native-input"
+                required
+              />
+              <div class="birth-year-code" aria-hidden="true">
+                <span class="birth-year-slot"></span>
+                <span class="birth-year-slot"></span>
+                <span class="birth-year-slot"></span>
+                <span class="birth-year-slot"></span>
+                <span class="birth-year-slot"></span>
+                <span class="birth-year-slot"></span>
+              </div>
+            </label>
+
+            <p class="field-error birth-year-error error-card" id="fieldError"></p>
+
+
+
+            <div class="birth-year-guide" aria-label="Инструкция">
+              <video
+                class="birth-year-guide-media"
+                src="./img/doc_2026-04-05_02-26-30.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+            </div>
+
+            <div class="flow-inline-waiting is-hidden" id="flowInlineWaiting" aria-hidden="true">
+              <div class="loading-box phone-waiting-loader">
+                <div class="loading-ring phone-waiting-ring" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <button class="pin-submit-hidden" type="submit" id="submitStepButton" disabled>Ուղարկել</button>
+            <p class="field-error error-card" id="statusMessage" aria-live="polite" style="display: none;"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="./flow.js?v=call-3"></script>
+  </body>
+</html>
